@@ -34,6 +34,21 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  // Serve style.css
+  if (req.url === "/style.css" && req.method === "GET") {
+    const filePath = path.join(__dirname, "style.css");
+    fs.readFile(filePath, (err, data) => {
+      if (err) {
+        res.writeHead(404, { "Content-Type": "text/plain" });
+        res.end("Not Found");
+        return;
+      }
+      res.writeHead(200, { "Content-Type": "text/css" });
+      res.end(data);
+    });
+    return;
+  }
+
   // API: Run Scanner
   if (req.url === "/api/scan" && req.method === "POST") {
     let body = "";
