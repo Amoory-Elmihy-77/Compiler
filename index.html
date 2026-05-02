@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Compiler - Scanner & Parser</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
     <div class="container">
         <div class="header">
@@ -14,7 +16,7 @@
         </div>
 
         <div class="main-content">
-            <!-- Left Column: Input -->
+            <!-- Input -->
             <div class="section">
                 <div class="section-title">📝 Source Code Input</div>
                 <textarea id="sourceCode" placeholder="Enter your source code here...
@@ -37,7 +39,7 @@ WHILE (b > 0)
                 </div>
             </div>
 
-            <!-- Right Column: Output -->
+            <!-- Output -->
             <div class="section">
                 <div class="section-title">📊 Analysis Results</div>
 
@@ -45,7 +47,6 @@ WHILE (b > 0)
                 <div id="scanOutput" class="output-container" style="display:none;">
                     <h3>Lexical Table</h3>
                     <div id="lexicalTable" class="output-box">
-                        <!-- Tokens will be displayed here -->
                     </div>
                 </div>
 
@@ -56,14 +57,12 @@ WHILE (b > 0)
                     <div>
                         <h3>Tokens</h3>
                         <div id="parseTokens" class="output-box">
-                            <!-- Tokens will be displayed here -->
                         </div>
                     </div>
 
                     <div>
                         <h3>Parse Tree</h3>
                         <div id="parseTree" class="output-box parse-tree">
-                            <!-- Parse tree will be displayed here -->
                         </div>
                     </div>
                 </div>
@@ -74,9 +73,6 @@ WHILE (b > 0)
             </div>
         </div>
 
-        <div class="footer">
-            <p>💻 Built with Node.js | No third-party libraries | Pure implementation</p>
-        </div>
     </div>
 
     <script>
@@ -198,4 +194,5 @@ WHILE (b > 0)
         }
     </script>
 </body>
+
 </html>

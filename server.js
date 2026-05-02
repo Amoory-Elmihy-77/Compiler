@@ -1,8 +1,3 @@
-/**
- * Server - HTTP Server for GUI
- * Provides web interface for Scanner and Parser
- */
-
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
@@ -123,5 +118,4 @@ const server = http.createServer((req, res) => {
 
 server.listen(PORT, () => {
   console.log(`Server running at http://localhost:${PORT}`);
-  console.log(`Open http://localhost:${PORT} in your browser`);
 });

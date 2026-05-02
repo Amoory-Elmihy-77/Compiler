@@ -29,24 +29,7 @@ compiler-project/
 
 ## 🚀 Running the Project
 
-### Prerequisites
-- Node.js (v12 or higher)
-
-### Installation & Startup
-
-```bash
-# Navigate to project directory
-cd "path/to/compiler-project"
-
-# Start the server
-npm start
-# or
-node server.js
-```
-
-The server will start on `http://localhost:3000`
-
-Open your browser and navigate to `http://localhost:3000`
+### Go to QUICKSTART.md file
 
 ## 📝 Supported Grammar
 
@@ -283,23 +266,10 @@ E → T E'
 E' → + T E' | ε
 ```
 
-## 🚀 Future Enhancements
-
-- [ ] Semantic Analysis
-- [ ] Code Generation
-- [ ] Optimization
-- [ ] Symbol Table
-- [ ] Error Recovery
-- [ ] AST (Abstract Syntax Tree)
-- [ ] More language constructs (functions, arrays, etc.)
-
-## 📄 License
-
-This is an educational project for learning compiler design concepts.
 
 ## 👨‍💻 Author
 
-Built as part of the Compiler Design course project.
+Ammar Yasser Elmihy.
 
 ---
 

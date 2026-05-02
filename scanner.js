@@ -1,8 +1,3 @@
-/**
- * Scanner - Lexical Analysis
- * Converts input source code into tokens
- */
-
 class Token {
   constructor(type, value, line, col) {
     this.type = type;
