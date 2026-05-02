@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compiler - Scanner & Parser</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧠 Compiler Project</h1>
+            <p>Scanner (Lexical Analysis) & Parser (Syntax Analysis)</p>
+        </div>
+
+        <div class="main-content">
+            <!-- Left Column: Input -->
+            <div class="section">
+                <div class="section-title">📝 Source Code Input</div>
+                <textarea id="sourceCode" placeholder="Enter your source code here...
+
+Example:
+a = 5;
+b = 10;
+z = 0;
+
+WHILE (b > 0)
+{
+  z = z + a;
+  b = b - 1;
+}"></textarea>
+
+                <div class="button-group">
+                    <button class="btn-scan" onclick="runScanner()">🔍 Run Scanner</button>
+                    <button class="btn-parse" onclick="runParser()">📋 Run Parser</button>
+                    <button class="btn-clear" onclick="clearAll()">✕ Clear</button>
+                </div>
+            </div>
+
+            <!-- Right Column: Output -->
+            <div class="section">
+                <div class="section-title">📊 Analysis Results</div>
+
+                <!-- Lexical Table Output -->
+                <div id="scanOutput" class="output-container" style="display:none;">
+                    <h3>Lexical Table</h3>
+                    <div id="lexicalTable" class="output-box">
+                        <!-- Tokens will be displayed here -->
+                    </div>
+                </div>
+
+                <!-- Parser Output -->
+                <div id="parseOutput" class="output-container" style="display:none;">
+                    <div id="parseStatus" class="status-message"></div>
+
+                    <div>
+                        <h3>Tokens</h3>
+                        <div id="parseTokens" class="output-box">
+                            <!-- Tokens will be displayed here -->
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3>Parse Tree</h3>
+                        <div id="parseTree" class="output-box parse-tree">
+                            <!-- Parse tree will be displayed here -->
+                        </div>
+                    </div>
+                </div>
+
+                <div id="noOutput" class="output-box status-info">
+                    👈 Enter code and click "Run Scanner" or "Run Parser" to analyze
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>💻 Built with Node.js | No third-party libraries | Pure implementation</p>
+        </div>
+    </div>
+
+    <script>
+        // Run Scanner
+        async function runScanner() {
+            const code = document.getElementById('sourceCode').value;
+            if (!code.trim()) {
+                alert('Please enter some source code');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/scan', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ code })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    displayScanResults(data.tokens);
+                } else {
+                    alert('Error: ' + data.error);
+                }
+            } catch (err) {
+                alert('Error: ' + err.message);
+            }
+        }
+
+        // Run Parser
+        async function runParser() {
+            const code = document.getElementById('sourceCode').value;
+            if (!code.trim()) {
+                alert('Please enter some source code');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/parse', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ code })
+                });
+
+                const data = await response.json();
+                displayParseResults(data);
+            } catch (err) {
+                alert('Error: ' + err.message);
+            }
+        }
+
+        // Display Scan Results
+        function displayScanResults(tokens) {
+            document.getElementById('noOutput').style.display = 'none';
+            document.getElementById('parseOutput').style.display = 'none';
+            document.getElementById('scanOutput').style.display = 'block';
+
+            let html = '<div class="table-container"><table>';
+            html += '<tr><th>Token Type</th><th>Value</th></tr>';
+
+            for (const token of tokens) {
+                html += `<tr><td>${escapeHtml(token.token)}</td><td>${escapeHtml(token.value)}</td></tr>`;
+            }
+
+            html += '</table></div>';
+            document.getElementById('lexicalTable').innerHTML = html;
+        }
+
+        // Display Parse Results
+        function displayParseResults(data) {
+            document.getElementById('noOutput').style.display = 'none';
+            document.getElementById('scanOutput').style.display = 'none';
+            document.getElementById('parseOutput').style.display = 'block';
+
+            // Status
+            const statusDiv = document.getElementById('parseStatus');
+            if (data.success) {
+                statusDiv.className = 'status-message status-success';
+                statusDiv.textContent = '✓ ' + data.result;
+            } else {
+                statusDiv.className = 'status-message status-error';
+                statusDiv.textContent = '✗ ' + data.result;
+            }
+
+            // Tokens
+            let tokenHtml = '<div class="table-container"><table>';
+            tokenHtml += '<tr><th>Token Type</th><th>Value</th></tr>';
+
+            for (const token of data.tokens) {
+                tokenHtml += `<tr><td>${escapeHtml(token.token)}</td><td>${escapeHtml(token.value)}</td></tr>`;
+            }
+
+            tokenHtml += '</table></div>';
+            document.getElementById('parseTokens').innerHTML = tokenHtml;
+
+            // Parse Tree
+            document.getElementById('parseTree').textContent = data.parseTree;
+        }
+
+        // Clear All
+        function clearAll() {
+            document.getElementById('sourceCode').value = '';
+            document.getElementById('scanOutput').style.display = 'none';
+            document.getElementById('parseOutput').style.display = 'none';
+            document.getElementById('noOutput').style.display = 'block';
+        }
+
+        // Escape HTML
+        function escapeHtml(text) {
+            const map = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            };
+            return text.replace(/[&<>"']/g, m => map[m]);
+        }
+    </script>
+</body>
+</html>

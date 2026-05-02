@@ -1,0 +1,13 @@
+{
+  "name": "compiler-project",
+  "version": "1.0.0",
+  "description": "A simple compiler with Scanner and Parser",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test.js"
+  },
+  "keywords": ["compiler", "scanner", "parser"],
+  "author": "",
+  "license": "ISC"
+}
